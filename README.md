@@ -1,19 +1,23 @@
-# VINO – White Wine Academy (1.1)
+# VINO – White Wine Academy (2.1)
 
-Samostatná slovenská PWA bez externých knižníc alebo servera. Obsahuje 10 lekcií, 20 odrôd, 20 testových otázok, odhad chuťového profilu, denník a lokálne ukladanie dokončených lekcií, testov a denníka. Odhady sú orientačné, nie analýzy konkrétnej fľaše. Rozpoznávanie etikety je textové a pravidlové, nie AI/OCR. Údaje nie sú synchronizované medzi zariadeniami. Export JSON je záloha na čítanie; import zatiaľ nie je implementovaný.
+Štyri hlavné sekcie: Učenie (teória, zhrnutie, test), Moje víno, Denník, Mapa. 10 rozšírených lekcií, 20 odrôd, 35 testových otázok, odhad chuťového profilu, fotografie, vlastný degustačný profil, miesta degustácií. Odhady sú orientačné, nie analýzy konkrétnej fľaše. Rozpoznávanie etikety je textové a pravidlové, nie AI/OCR.
 
-## GitHub Pages
-1. Vytvor verejný repozitár `vino` na https://github.com/new (môže mať README).
-2. Rozbaľ ZIP a nahraj všetky súbory priamo do koreňa repozitára, nie do ďalšieho priečinka.
-3. Settings → Pages → Source: Deploy from a branch → main → /(root) → Save.
-4. Po úspešnom nasadení otvor adresu, ktorú ukáže Settings → Pages.
-5. Na iPhone v Safari zdieľaj stránku → Add to Home Screen / Pridať na plochu → Open as Web App, ak je voľba k dispozícii → Add. Prvé otvorenie musí byť online, aby sa súbory uložili pre offline používanie.
+## Aktualizácia z 1.1 alebo 2.0
+1. V aktuálnej aplikácii exportuj zálohu denníka a pokroku do JSON. Export je čitateľná záloha, import nie je implementovaný.
+2. Rozbaľ aktualizačný ZIP a nahraj všetky jeho súbory do koreňa existujúceho repozitára `tomjak545/Vino`. Nahraď rovnomenné súbory, zachovaj rovnakú webovú adresu a nastavenie GitHub Pages.
+3. Po úspešnom nasadení otvor pôvodnú aplikáciu online. Ak zobrazuje starú verziu, zatvor ju a znovu otvor online (bez mazania údajov webu). Verzia je v pätičke.
+4. Kľúč lokálneho úložiska `vino-v1` zostal zachovaný; staré záznamy sa zobrazia a dajú sa doplniť. História testov staršej verzie zostáva hodnotená z 20 otázok. Osobné údaje sú lokálne v konkrétnom prehliadači/aplikácii, nie v repozitári. Neodstraňuj aplikáciu ani údaje webu kvôli aktualizácii.
 
-## Úpravy
-- `data.js`: odrody, regióny, lekcie a otázky.
-- `app.js`: funkcionalita, predikcia, lokálne dáta.
-- `style.css`: vzhľad.
-- `index.html`: vstupná stránka.
-- `manifest.webmanifest`, `sw.js`, `icon-*.png`: PWA.
+## Denník a mapa
+Degustačný profil má päť stupníc: sladkosť, kyslosť, telo, intenzita vône a vnímaný alkohol. Celkové hodnotenie a rozpoznané arómy sú samostatné. Staršie uložené hodnoty ostatných stupníc zostávajú v dátach, ale nezobrazujú sa.
+Všetky polia okrem názvu vína sú dobrovoľné. Fotografia sa zmenší na max. 640 px a uloží ako JPEG do lokálneho úložiska. Kapacita závisí od prehliadača; pri plnom úložisku sa uloženie odmietne bez zmeny uloženého denníka. Export obsahuje aj fotografie. Fotografie a súradnice sa neodosielajú na GitHub. Základná offline mapa využíva zjednodušené hranice Natural Earth (public domain). Voliteľné online dlaždice poskytuje OpenStreetMap (© OpenStreetMap contributors); online vyhľadávanie cez Nominatim posiela zadaný názov miesta tejto službe. GPS funguje po povolení na HTTPS. Na mape sa zobrazia iba záznamy s platnými súradnicami. Poloha označuje miesto degustácie, nie pôvod vína. Offline mapa nie je navigačná mapa ulíc. 
 
-Pri každom vydaní zmeň hodnotu CACHE v sw.js (napr. vino-1.2.0), aby sa offline súbory aktualizovali. Nemeň kľúč localStorage `vino-v1` bez migrácie, aby zostal pokrok zachovaný. Ak vymažeš údaje prehliadača alebo webovej aplikácie, môžu sa stratiť. Pri vývoji spusti `python -m http.server 8000` a otvor http://localhost:8000. Na produkcii treba HTTPS. 
+## Súbory
+- data.js: odrody a pôvodné otázky/lekcie; course.js: rozšírený kurz a ďalšie otázky.
+- app.js: učenie, predikcia, lokálne dáta a navigácia.
+- journal-map.js: denník, fotografia, stupnice, mapové funkcie.
+- world.js: zjednodušené mapové hranice Natural Earth.
+- style.css, index.html: vzhľad a vstupná stránka.
+- manifest.webmanifest, sw.js, icon-*.png: PWA.
+
+Pri každom vydaní aktualizuj verziu cache v sw.js aj verzie odkazov na skripty a CSS v index.html. Na produkcii treba HTTPS. Prvé otvorenie novej verzie musí byť online. Obsah nevyužíva platené API. Lokálne údaje sa nesynchronizujú medzi zariadeniami. 
